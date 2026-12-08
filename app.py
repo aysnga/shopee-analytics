@@ -333,7 +333,7 @@ def load_model():
 
 @st.cache_data
 def load_dataset():
-    return pd.read_csv("dataset/ulasan_shopee_bersih.csv")
+    return pd.read_csv("ulasan_shopee_bersih.csv")
 
 
 
