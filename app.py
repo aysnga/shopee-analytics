@@ -321,7 +321,7 @@ h1, h2, h3, h4, h5, h6 {
 [data-testid="stAlert"] p,
 [data-testid="stAlert"] span,
 [data-testid="stAlert"] div {
-    color: #713321 !important;
+    color: #D3D3D3 !important;
 }
 
 /* Kotak sukses */
