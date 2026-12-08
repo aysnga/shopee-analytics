@@ -326,8 +326,8 @@ hr {
 
 @st.cache_resource
 def load_model():
-    model = joblib.load("model/model_nb.pkl")
-    tfidf = joblib.load("model/tfidf.pkl")
+    model = joblib.load("model_nb.pkl")
+    tfidf = joblib.load("tfidf.pkl")
     return model, tfidf
 
 
