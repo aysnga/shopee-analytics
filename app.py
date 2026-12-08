@@ -332,8 +332,29 @@ def load_model():
 
 @st.cache_data
 def load_dataset():
-    return pd.read_csv("ulasan_shopee_bersih.csv")
+    data = pd.read_csv("ulasan_shopee_bersih.csv")
 
+    # Memastikan kolom label tersedia
+    if "label" not in data.columns:
+        raise ValueError("Kolom label tidak ditemukan dalam dataset.")
+
+    # Membersihkan spasi dan menyamakan penulisan label
+    data["label"] = (
+        data["label"]
+        .astype("string")
+        .str.strip()
+        .str.capitalize()
+    )
+
+    # Menghapus baris yang labelnya kosong
+    data = data.dropna(subset=["label"])
+
+    return data
+
+
+# ==========================================
+# PROSES PEMUATAN MODEL DAN DATASET
+# ==========================================
 
 try:
     model, tfidf = load_model()
@@ -344,17 +365,29 @@ except Exception as e:
     st.stop()
 
 
-if "label" not in data.columns:
-    st.error("Kolom label tidak ditemukan dalam dataset.")
+# ==========================================
+# VALIDASI LABEL DATASET
+# ==========================================
+
+label_valid = {"Positif", "Negatif"}
+
+label_dataset = set(data["label"].unique())
+
+if not label_dataset.issubset(label_valid) or not label_dataset:
+    st.error(
+        "Label dataset tidak sesuai. "
+        "Label yang diperbolehkan adalah Positif dan Negatif."
+    )
+
+    st.write("Label yang ditemukan:", sorted(label_dataset))
     st.stop()
 
+# Menampilkan informasi dataset
+st.success("Model Naive Bayes dan dataset berhasil dimuat.")
 
-if not set(data["label"].dropna().unique()).issubset(
-    {"Positif", "Negatif"}
-):
-    st.error("Label dataset tidak sesuai dengan model Positif dan Negatif.")
-    st.stop()
-
+st.write("Jumlah data:", len(data))
+st.write("Distribusi label:")
+st.write(data["label"].value_counts())
 
 # =====================================================
 # 4. PREPROCESSING
