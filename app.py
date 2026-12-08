@@ -958,10 +958,10 @@ elif menu == "📈 Evaluasi Model":
 
         st.markdown("### Confusion Matrix")
 
-        if os.path.exists("hasil/confusion_matrix.png"):
+        if os.path.exists("confusion_matrix.png"):
 
             st.image(
-                "hasil/confusion_matrix.png",
+                "confusion_matrix.png",
                 use_container_width=True
             )
 
