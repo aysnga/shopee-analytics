@@ -331,7 +331,7 @@ h1, h2, h3, h4, h5, h6 {
 
 [data-testid="stAlert"][kind="success"] p,
 [data-testid="stAlert"][kind="success"] span {
-    color: #176B3A !important;
+    color: #D3D3D3 !important;
 }
 
 /* =========================================
