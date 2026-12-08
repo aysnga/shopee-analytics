@@ -325,14 +325,14 @@ hr {
 
 @st.cache_resource
 def load_model():
-    model = joblib.load("model/model_nb.pkl")
-    tfidf = joblib.load("model/tfidf.pkl")
+    model = joblib.load("model_nb.pkl")
+    tfidf = joblib.load("tfidf.pkl")
     return model, tfidf
 
 
 @st.cache_data
 def load_dataset():
-    return pd.read_csv("dataset/ulasan_shopee_bersih.csv")
+    return pd.read_csv("ulasan_shopee_bersih.csv")
 
 
 try:
